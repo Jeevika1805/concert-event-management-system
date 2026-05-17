@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Concert & Event Management System — Discover, book and experience the world's greatest concerts and live events with seamless smart ticketing." />
+  <title>ConcertIQ — Smart Concert & Event Management</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       NAVBAR
+       ============================================= -->
+  <nav id="mainNavbar" class="navbar-custom">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100 gap-3">
+
+        <!-- Brand -->
+        <a class="navbar-brand-wrap" href="index.html">
+          <div class="brand-icon">🎵</div>
+          <span class="brand-name">ConcertIQ</span>
+        </a>
+
+        <!-- Mobile toggle -->
+        <button
+          class="navbar-toggler-custom d-lg-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <!-- Nav links -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav mx-auto gap-1 py-3 py-lg-0">
+            <li class="nav-item">
+              <a class="nav-link-custom active" href="#home" data-section="home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="#categories" data-section="categories">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="#artists" data-section="artists">Artists</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="#contact" data-section="contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3 pb-3 pb-lg-0">
+            <a href="index.html" class="nav-link-custom d-none d-lg-inline">
+              <i class="bi bi-search me-1"></i>Search
+            </a>
+            <a href="events.html" class="btn-nav-cta nav-link-custom" id="getTicketsNavBtn">
+              🎫 Get Tickets
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       HERO SECTION
+       ============================================= -->
+  <section id="home" class="hero-section">
+
+    <!-- Background elements -->
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+
+    <div class="container py-5">
+      <div class="row align-items-center gy-5">
+
+        <!-- Left content -->
+        <div class="col-lg-6 hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Live Events · Smart Ticketing
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-1">Experience the</span>
+            <span class="line-2">Ultimate Concert</span>
+            <span class="line-1">Revolution</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Discover electrifying live events, secure instant e-tickets, and manage every concert experience with our intelligent event platform powered by real-time data.
+          </p>
+
+          <div class="hero-actions">
+            <a href="events.html" class="btn-primary-custom" id="heroBrowseBtn">
+              <i class="bi bi-lightning-fill"></i>
+              Browse Events
+            </a>
+            <a href="#events" class="btn-outline-custom">
+              <i class="bi bi-play-circle-fill"></i>
+              Watch Highlights
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number" data-count="2400" data-suffix="+">0</div>
+              <div class="stat-label">Live Events</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="850" data-suffix="K+">0</div>
+              <div class="stat-label">Tickets Sold</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="320" data-suffix="+">0</div>
+              <div class="stat-label">Top Artists</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right visual -->
+        <div class="col-lg-6 hero-visual">
+          <div style="position: relative; padding: 24px 24px 10px;">
+
+            <!-- Floating badges -->
+            <div class="floating-badge floating-badge-1">
+              <i class="bi bi-clock me-1"></i> Live in 2h 30m
+            </div>
+            <div class="floating-badge floating-badge-2">
+              <i class="bi bi-fire me-1"></i> 98% Sold Out!
+            </div>
+
+            <!-- Showcase card -->
+            <div class="event-showcase-card">
+              <div class="showcase-img-placeholder">
+                🎸
+              </div>
+              <div class="card-info">
+                <div class="card-tag">🔥 Tonight</div>
+                <div class="card-title-main">Neon Pulse World Tour 2026</div>
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt-fill"></i> Madison Square Garden, NY</span>
+                  <span><i class="bi bi-calendar3"></i> May 17, 2026</span>
+                </div>
+              </div>
+              <div class="card-footer-row">
+                <div class="price-tag">
+                  $89
+                  <span>/ seat</span>
+                </div>
+                <button class="btn-book-small">Book Now &rarr;</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TICKER / MARQUEE
+       ============================================= -->
+  <div class="ticker-section">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="dot"></span> Neon Pulse — May 17 @ MSG New York</div>
+      <div class="ticker-item"><span class="dot"></span> SoundWave Festival — Jun 5 @ LA Coliseum</div>
+      <div class="ticker-item"><span class="dot"></span> Jazz Nights Series — Jun 12 @ Blue Note Chicago</div>
+      <div class="ticker-item"><span class="dot"></span> EDM Galaxy — Jun 20 @ Ultra Miami</div>
+      <div class="ticker-item"><span class="dot"></span> Rock Legends — Jul 4 @ Red Rocks CO</div>
+      <div class="ticker-item"><span class="dot"></span> Classical Evenings — Jul 9 @ Carnegie Hall NY</div>
+      <div class="ticker-item"><span class="dot"></span> Hip-Hop Summit — Jul 15 @ Barclays Center</div>
+      <div class="ticker-item"><span class="dot"></span> Indie Vibes Fest — Jul 22 @ Austin TX</div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       FEATURED EVENTS
+       ============================================= -->
+  <section id="events" class="events-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="section-eyebrow"><i class="bi bi-star-fill me-1"></i> Featured</div>
+        <h2 class="section-title">Upcoming <span class="accent">Live Events</span></h2>
+        <p class="section-desc">Hand-picked concerts and events happening near you. Secure your seats before they're gone.</p>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all" onclick="window.location.href='events.html'">All Events</button>
+        <button class="filter-btn" data-filter="concert" onclick="window.location.href='events.html'">Concerts</button>
+        <button class="filter-btn" data-filter="festival" onclick="window.location.href='events.html'">Festivals</button>
+        <button class="filter-btn" data-filter="jazz" onclick="window.location.href='events.html'">Jazz</button>
+        <button class="filter-btn" data-filter="edm" onclick="window.location.href='events.html'">EDM</button>
+        <button class="filter-btn" data-filter="classical" onclick="window.location.href='events.html'">Classical</button>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="row g-4">
+
+        <!-- Event 1 — FEATURED (spans 2 cols) -->
+        <div class="col-md-6" data-col>
+          <div class="event-card featured" data-category="concert">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-1">🎸</div>
+              <div class="event-category-badge">Concert</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                May 17, 2026 · 8:00 PM
+              </div>
+              <h3 class="event-title">Neon Pulse World Tour — New York Night</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Madison Square Garden, New York
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $89
+                <span class="orig">from</span>
+                <div class="seats-left">🔥 Only 43 tickets left!</div>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="festival">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-2">🎪</div>
+              <div class="event-category-badge">Festival</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jun 5–7, 2026
+              </div>
+              <h3 class="event-title">SoundWave Music Festival</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                LA Coliseum, California
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $149
+                <span class="orig">3-day pass</span>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="edm">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-3">🎛️</div>
+              <div class="event-category-badge">EDM</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jun 20, 2026 · 10:00 PM
+              </div>
+              <h3 class="event-title">EDM Galaxy — Ultra Miami</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Bayfront Park, Miami
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $75
+                <span class="orig">GA</span>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="jazz">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-4">🎷</div>
+              <div class="event-category-badge">Jazz</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jun 12, 2026 · 7:30 PM
+              </div>
+              <h3 class="event-title">Jazz Nights: Miles Davis Tribute</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Blue Note Chicago
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $55
+                <span class="orig">per seat</span>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="classical">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-5">🎻</div>
+              <div class="event-category-badge">Classical</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jul 9, 2026 · 6:00 PM
+              </div>
+              <h3 class="event-title">Beethoven's 9th — Symphony Night</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Carnegie Hall, New York
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $120
+                <span class="orig">from</span>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 6 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="concert">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-6">🎤</div>
+              <div class="event-category-badge">Concert</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jul 4, 2026 · 9:00 PM
+              </div>
+              <h3 class="event-title">Rock Legends — Independence Jam</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Red Rocks Amphitheatre, CO
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $95
+                <span class="orig">per seat</span>
+                <div class="seats-left">🔥 Selling fast!</div>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 7 -->
+        <div class="col-md-6 col-lg-3" data-col>
+          <div class="event-card" data-category="festival">
+            <div class="event-thumb">
+              <div class="event-thumb-bg thumb-bg-1" style="background: linear-gradient(135deg, #0d1a40, #1a400d);">🌟</div>
+              <div class="event-category-badge">Festival</div>
+              <button class="event-wishlist-btn" aria-label="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+            <div class="event-body">
+              <div class="event-date-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                Jul 22–24, 2026
+              </div>
+              <h3 class="event-title">Indie Bloom Fest — Austin</h3>
+              <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-accent"></i>
+                Zilker Park, Austin TX
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">
+                $195
+                <span class="orig">week pass</span>
+              </div>
+              <button class="btn-get-tickets">Get Tickets</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.row -->
+
+      <div class="load-more-wrap reveal">
+        <a href="events.html" class="btn-outline-custom mt-5">
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+          View All Events
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       CATEGORIES SECTION
+       ============================================= -->
+  <section id="categories" class="categories-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="section-eyebrow"><i class="bi bi-grid-fill me-1"></i> Browse</div>
+        <h2 class="section-title">Explore by <span class="accent">Category</span></h2>
+        <p class="section-desc">Find events that match your vibe — from electrifying EDM drops to soulful jazz nights.</p>
+      </div>
+
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-1">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-purple">🎸</div>
+            <div class="category-name">Concerts</div>
+            <div class="category-count">348 events</div>
+          </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-2">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-cyan">🎛️</div>
+            <div class="category-name">EDM</div>
+            <div class="category-count">214 events</div>
+          </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-3">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-pink">🎷</div>
+            <div class="category-name">Jazz</div>
+            <div class="category-count">97 events</div>
+          </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-4">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-orange">🎻</div>
+            <div class="category-name">Classical</div>
+            <div class="category-count">62 events</div>
+          </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-5">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-green">🎪</div>
+            <div class="category-name">Festivals</div>
+            <div class="category-count">130 events</div>
+          </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-1">
+          <a href="events.html" class="category-card d-block">
+            <div class="category-icon icon-yellow">🎤</div>
+            <div class="category-name">Hip-Hop</div>
+            <div class="category-count">178 events</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       FEATURED ARTISTS SECTION
+       ============================================= -->
+  <section id="artists" class="artists-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="section-eyebrow"><i class="bi bi-mic-fill me-1"></i> Artists</div>
+        <h2 class="section-title">Spotlight <span class="accent">Artists</span></h2>
+        <p class="section-desc">Follow your favourite artists and never miss a live performance near you.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-1">
+          <div class="artist-card">
+            <div class="artist-avatar avatar-bg-1">🎶</div>
+            <div class="artist-name">Nova Aurora</div>
+            <div class="artist-genre">Pop · Electronic</div>
+            <div class="artist-upcoming">3 Upcoming Shows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-2">
+          <div class="artist-card">
+            <div class="artist-avatar avatar-bg-2">🔥</div>
+            <div class="artist-name">DJ Phantom</div>
+            <div class="artist-genre">EDM · House</div>
+            <div class="artist-upcoming">7 Upcoming Shows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-3">
+          <div class="artist-card">
+            <div class="artist-avatar avatar-bg-3">🎷</div>
+            <div class="artist-name">Miles Echo</div>
+            <div class="artist-genre">Jazz · Fusion</div>
+            <div class="artist-upcoming">4 Upcoming Shows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-4">
+          <div class="artist-card">
+            <div class="artist-avatar avatar-bg-4">🎸</div>
+            <div class="artist-name">Stella Riot</div>
+            <div class="artist-genre">Rock · Alternative</div>
+            <div class="artist-upcoming">5 Upcoming Shows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal reveal-delay-5">
+          <div class="artist-card">
+            <div class="artist-avatar avatar-bg-5">🎤</div>
+            <div class="artist-name">Razz King</div>
+            <div class="artist-genre">Hip-Hop · R&B</div>
+            <div class="artist-upcoming">6 Upcoming Shows</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 reveal">
+        <a href="#categories" class="btn-outline-custom"><i class="bi bi-people-fill"></i> View All Artists
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       CTA / NEWSLETTER SECTION
+       ============================================= -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="section-eyebrow mb-3" style="display:inline-flex;">
+          <i class="bi bi-envelope-heart-fill me-1"></i> Stay in the Loop
+        </div>
+        <h2 class="cta-title">Never Miss a Beat</h2>
+        <p class="cta-desc">
+          Subscribe to get early access to tickets, exclusive pre-sales, and personalised event recommendations straight to your inbox.
+        </p>
+
+        <form id="newsletterForm" class="newsletter-row" novalidate>
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email address..."
+            aria-label="Email address"
+          />
+          <button type="submit" class="newsletter-btn">
+            <i class="bi bi-send-fill me-1"></i> Subscribe
+          </button>
+        </form>
+
+        <p class="text-muted mt-3" style="font-size: 0.78rem;">
+          No spam, unsubscribe anytime. 🔒 Your privacy is our priority.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-5">
+
+        <!-- Brand col -->
+        <div class="col-lg-4 footer-brand">
+          <a class="navbar-brand-wrap mb-3 d-inline-flex" href="index.html">
+            <div class="brand-icon">🎵</div>
+            <span class="brand-name">ConcertIQ</span>
+          </a>
+          <p>
+            Your intelligent gateway to live music, concerts, and unforgettable events. Smart ticketing for the modern music lover.
+          </p>
+          <div class="social-links">
+            <a href="index.html" class="social-btn" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="index.html" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="index.html" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="index.html" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="index.html" class="social-btn" aria-label="Spotify"><i class="bi bi-spotify"></i></a>
+          </div>
+        </div>
+
+        <!-- Events -->
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Events</h4>
+          <ul class="footer-links">
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Browse All</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Concerts</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Festivals</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Jazz Nights</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> EDM Events</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Careers</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Blog</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Press</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Partners</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Refund Policy</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Ticket FAQs</a></li>
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Accessibility</a></li>
+          </ul>
+        </div>
+
+        <!-- App -->
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Get the App</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-apple"></i> App Store</a></li>
+            <li><a href="index.html"><i class="bi bi-google-play"></i> Google Play</a></li>
+          </ul>
+          <div style="margin-top: 20px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.7;">
+            <p class="mb-1"><i class="bi bi-shield-check me-1 text-accent"></i> Secure Payments</p>
+            <p class="mb-1"><i class="bi bi-qr-code me-1 text-accent"></i> Instant E-Tickets</p>
+            <p class="mb-0"><i class="bi bi-bell-fill me-1 text-accent"></i> Smart Alerts</p>
+          </div>
+        </div>
+
+      </div><!-- /.row -->
+
+      <!-- Footer bottom bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 ConcertIQ. All rights reserved. Made with ❤️ for music lovers.</p>
+        <div class="footer-bottom-links">
+          <a href="index.html">Privacy Policy</a>
+          <a href="index.html">Terms of Service</a>
+          <a href="index.html">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =============================================
+       SCRIPTS
+       ============================================= -->
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmBXhJt1H1vfB3U8LbIaFsf7OA7"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
