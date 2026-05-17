@@ -91,145 +91,324 @@
        ============================================= -->
   <section id="home" class="hero-section">
 
-    <!-- Background elements -->
-    <div class="hero-bg-grid"></div>
-    <div class="hero-orb orb-1"></div>
-    <div class="hero-orb orb-2"></div>
-    <div class="hero-orb orb-3"></div>
+    <!-- Background gradient and particles -->
+    <div class="hero-background">
+      <div class="gradient-blur"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
 
-    <div class="container py-5">
-      <div class="row align-items-center gy-5">
-
-        <!-- Left content -->
-        <div class="col-lg-6 hero-content">
-          <div class="hero-badge">
-            <span class="dot"></span>
-            Live Events · Smart Ticketing
-          </div>
-
-          <h1 class="hero-title">
-            <span class="line-1">Experience the</span>
-            <span class="line-2">Ultimate Concert</span>
-            <span class="line-1">Revolution</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            Discover electrifying live events, secure instant e-tickets, and manage every concert experience with our intelligent event platform powered by real-time data.
-          </p>
-
-          <div class="hero-actions">
-            <a href="events.html" class="btn-primary-custom" id="heroBrowseBtn">
-              <i class="bi bi-lightning-fill"></i>
-              Browse Events
-            </a>
-            <a href="#events" class="btn-outline-custom">
-              <i class="bi bi-play-circle-fill"></i>
-              Watch Highlights
-            </a>
-          </div>
-
-          <!-- Stats -->
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-number" data-count="2400" data-suffix="+">0</div>
-              <div class="stat-label">Live Events</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number" data-count="850" data-suffix="K+">0</div>
-              <div class="stat-label">Tickets Sold</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number" data-count="320" data-suffix="+">0</div>
-              <div class="stat-label">Top Artists</div>
-            </div>
-          </div>
+    <!-- Hero content -->
+    <div class="hero-overlay">
+      <div class="hero-text-wrapper">
+        <h1 class="hero-main-title">
+          <span class="word">experience</span>
+          <span class="word">the</span>
+          <br>
+          <span class="word gradient-text">ultimate</span>
+          <span class="word gradient-text">concert</span>
+          <br>
+          <span class="word">revolution</span>
+        </h1>
+        
+        <div class="hero-cta-section">
+          <a href="events.html" class="btn-primary-custom large-btn" id="heroBrowseBtn">
+            <i class="bi bi-lightning-fill"></i>
+            Browse Events
+          </a>
         </div>
+      </div>
 
-        <!-- Right visual -->
-        <div class="col-lg-6 hero-visual">
-          <div style="position: relative; padding: 24px 24px 10px;">
-
-            <!-- Floating badges -->
-            <div class="floating-badge floating-badge-1">
-              <i class="bi bi-clock me-1"></i> Live in 2h 30m
-            </div>
-            <div class="floating-badge floating-badge-2">
-              <i class="bi bi-fire me-1"></i> 98% Sold Out!
-            </div>
-
-            <!-- Showcase card -->
-            <div class="event-showcase-card">
-              <div class="showcase-img-placeholder">
-                🎸
-              </div>
-              <div class="card-info">
-                <div class="card-tag">🔥 Tonight</div>
-                <div class="card-title-main">Neon Pulse World Tour 2026</div>
-                <div class="card-meta">
-                  <span><i class="bi bi-geo-alt-fill"></i> Madison Square Garden, NY</span>
-                  <span><i class="bi bi-calendar3"></i> May 17, 2026</span>
-                </div>
-              </div>
-              <div class="card-footer-row">
-                <div class="price-tag">
-                  $89
-                  <span>/ seat</span>
-                </div>
-                <button class="btn-book-small">Book Now &rarr;</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+      <!-- Floating element (cursor/pointer) -->
+      <div class="floating-cursor">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="15" stroke="url(#gradient)" stroke-width="2" opacity="0.8"/>
+          <path d="M20 10 L22 18 L30 20 L22 22 L20 30 L18 22 L10 20 L18 18 Z" fill="url(#gradient)"/>
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#00f5ff;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
     </div>
   </section>
 
   <!-- =============================================
-       TICKER / MARQUEE
+       FEATURED EVENTS - CARD CAROUSEL
        ============================================= -->
-  <div class="ticker-section">
-    <div class="ticker-track">
-      <div class="ticker-item"><span class="dot"></span> Neon Pulse — May 17 @ MSG New York</div>
-      <div class="ticker-item"><span class="dot"></span> SoundWave Festival — Jun 5 @ LA Coliseum</div>
-      <div class="ticker-item"><span class="dot"></span> Jazz Nights Series — Jun 12 @ Blue Note Chicago</div>
-      <div class="ticker-item"><span class="dot"></span> EDM Galaxy — Jun 20 @ Ultra Miami</div>
-      <div class="ticker-item"><span class="dot"></span> Rock Legends — Jul 4 @ Red Rocks CO</div>
-      <div class="ticker-item"><span class="dot"></span> Classical Evenings — Jul 9 @ Carnegie Hall NY</div>
-      <div class="ticker-item"><span class="dot"></span> Hip-Hop Summit — Jul 15 @ Barclays Center</div>
-      <div class="ticker-item"><span class="dot"></span> Indie Vibes Fest — Jul 22 @ Austin TX</div>
-    </div>
-  </div>
-
-  <!-- =============================================
-       FEATURED EVENTS
-       ============================================= -->
-  <section id="events" class="events-section">
-    <div class="container">
-
-      <div class="section-header reveal">
+  <section id="events" class="featured-events-section">
+    <div class="container-fluid px-4">
+      
+      <div class="section-header reveal mb-5">
         <div class="section-eyebrow"><i class="bi bi-star-fill me-1"></i> Featured</div>
         <h2 class="section-title">Upcoming <span class="accent">Live Events</span></h2>
-        <p class="section-desc">Hand-picked concerts and events happening near you. Secure your seats before they're gone.</p>
       </div>
 
-      <!-- Filter tabs -->
-      <div class="filter-tabs reveal">
-        <button class="filter-btn active" data-filter="all" onclick="window.location.href='events.html'">All Events</button>
-        <button class="filter-btn" data-filter="concert" onclick="window.location.href='events.html'">Concerts</button>
-        <button class="filter-btn" data-filter="festival" onclick="window.location.href='events.html'">Festivals</button>
-        <button class="filter-btn" data-filter="jazz" onclick="window.location.href='events.html'">Jazz</button>
-        <button class="filter-btn" data-filter="edm" onclick="window.location.href='events.html'">EDM</button>
-        <button class="filter-btn" data-filter="classical" onclick="window.location.href='events.html'">Classical</button>
+      <!-- Filter Buttons -->
+      <div class="filter-tabs reveal mb-5">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="concerts">Concerts</button>
+        <button class="filter-btn" data-filter="festivals">Festivals</button>
+        <button class="filter-btn" data-filter="jazz">Jazz</button>
+        <button class="filter-btn" data-filter="edm">EDM</button>
       </div>
 
-      <!-- Events Grid -->
-      <div class="row g-4">
+      <!-- Event Cards Carousel -->
+      <div class="events-carousel">
+        
+        <!-- Event Card 1 - Concerts -->
+        <div class="event-card-featured reveal" data-category="concerts">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Neon Pulse World Tour</h3>
+            <p class="card-subtitle">Electrifying live performance</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>May 17, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Madison Square Garden, NY</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🔥 Tonight</span>
+              <span class="tag">🎸 Music</span>
+            </div>
+          </div>
+        </div>
 
-        <!-- Event 1 — FEATURED (spans 2 cols) -->
-        <div class="col-md-6" data-col>
-          <div class="event-card featured" data-category="concert">
+        <!-- Event Card 2 - Festivals -->
+        <div class="event-card-featured reveal reveal-delay-1" data-category="festivals">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Scotch Egg in Blue</h3>
+            <p class="card-subtitle">A unique culinary concert experience</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>May 20, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>The Blue Note, Chicago</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">✨ Festival</span>
+              <span class="tag">🎉 Experience</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 3 - EDM -->
+        <div class="event-card-featured reveal reveal-delay-2" data-category="edm">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Sound Evolution</h3>
+            <p class="card-subtitle">Next-gen pulse festival bass</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jun 5, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Ultra Music Fest, New York</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎵 EDM</span>
+              <span class="tag">🌟 Premium</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 4 - Jazz -->
+        <div class="event-card-featured reveal reveal-delay-3" data-category="jazz">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Jazz Night Sessions</h3>
+            <p class="card-subtitle">Beginning festival unforgettable</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jun 12, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Blue Note Jazz Club, Denver</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎷 Jazz</span>
+              <span class="tag">🏟️ Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 5 - Concerts -->
+        <div class="event-card-featured reveal reveal-delay-4" data-category="concerts">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Rock Legends Live</h3>
+            <p class="card-subtitle">Unforgettable rock experience</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jun 20, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Red Rocks Amphitheatre, CO</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎸 Rock</span>
+              <span class="tag">🔥 Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 6 - EDM -->
+        <div class="event-card-featured reveal reveal-delay-5" data-category="edm">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Electric Paradise</h3>
+            <p class="card-subtitle">Ultimate EDM experience</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jul 1, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Miami Beach, Florida</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">⚡ EDM</span>
+              <span class="tag">💫 Electro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 7 - Festivals -->
+        <div class="event-card-featured reveal reveal-delay-1" data-category="festivals">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Summer Beats Festival</h3>
+            <p class="card-subtitle">Multi-genre celebration</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jul 8, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Central Park, New York</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎪 Festival</span>
+              <span class="tag">🌞 Summer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 8 - Festivals -->
+        <div class="event-card-featured reveal reveal-delay-2" data-category="festivals">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Desert Sun Music Fest</h3>
+            <p class="card-subtitle">Epic festival in the desert</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jul 15, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Coachella Valley, California</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🏜️ Desert</span>
+              <span class="tag">🎵 Multi-Genre</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 9 - Jazz -->
+        <div class="event-card-featured reveal reveal-delay-3" data-category="jazz">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Midnight Jazz Lounge</h3>
+            <p class="card-subtitle">Smooth jazz and cocktails</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jul 22, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Blue Room, New Orleans</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎷 Jazz</span>
+              <span class="tag">🌙 Evening</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 10 - Jazz -->
+        <div class="event-card-featured reveal reveal-delay-4" data-category="jazz">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Bebop & Blues Night</h3>
+            <p class="card-subtitle">Classic jazz performances</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Jul 29, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Jazz Hall, Boston</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎺 Bebop</span>
+              <span class="tag">🎼 Blues</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 11 - Concerts -->
+        <div class="event-card-featured reveal reveal-delay-5" data-category="concerts">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Indie Nights Tour</h3>
+            <p class="card-subtitle">Emerging indie artists showcase</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Aug 5, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Fillmore, San Francisco</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎸 Indie</span>
+              <span class="tag">✨ New Artists</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 12 - EDM -->
+        <div class="event-card-featured reveal reveal-delay-1" data-category="edm">
+          <div class="card-gradient-bar" style="background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);"></div>
+          <div class="card-play-btn">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Techno Nights Rave</h3>
+            <p class="card-subtitle">High-energy electronic experience</p>
+            <div class="card-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Aug 12, 2026</span>
+              <span><i class="bi bi-geo-alt-fill me-1"></i>Warehouse District, Chicago</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">🎧 Techno</span>
+              <span class="tag">💥 High Energy</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Browse All Button -->
+      <div class="text-center mt-5 reveal">
+        <a href="events.html" class="btn-primary-custom">
+          <i class="bi bi-lightning-fill"></i>
+          View All Events
+        </a>
+      </div>
+
+    </div>
+  </section>
             <div class="event-thumb">
               <div class="event-thumb-bg thumb-bg-1">🎸</div>
               <div class="event-category-badge">Concert</div>

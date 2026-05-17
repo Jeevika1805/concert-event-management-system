@@ -1,25 +1,119 @@
 /* =============================================
-   Smart Concert & Event Management System
-   Main JavaScript
+    Smart Concert & Event Management System
+    Main JavaScript
    ============================================= */
 
 'use strict';
 
 // ---- DOM Ready ----
 document.addEventListener('DOMContentLoaded', () => {
+  initParticleCanvas();
   initNavbar();
   initScrollReveal();
   initCounters();
   initNewsletterForm();
+  initEventFiltering();
   
-  // Render dummy events if container exists
+  // Render live events if container exists
   if (document.getElementById('events-container')) {
     initEventManager();
   }
 });
 
 /* =============================================
-   NAVBAR & SCROLL
+    PARTICLE ANIMATION
+   ============================================= */
+function initParticleCanvas() {
+  const canvas = document.getElementById('particleCanvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const particleCount = 50;
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 2;
+      this.speedY = (Math.random() - 0.5) * 2;
+      this.opacity = Math.random() * 0.5 + 0.2;
+      this.life = 1;
+    }
+
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life -= 0.01;
+      this.opacity = this.life * (Math.random() * 0.5 + 0.2);
+
+      // Wrap around screen
+      if (this.x > canvas.width) this.x = 0;
+      if (this.x < 0) this.x = canvas.width;
+      if (this.y > canvas.height) this.y = 0;
+      if (this.y < 0) this.y = canvas.height;
+    }
+
+    draw() {
+      ctx.fillStyle = `rgba(255, 0, 110, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw connecting lines to nearby particles
+      particles.forEach(particle => {
+        const dx = this.x - particle.x;
+        const dy = this.y - particle.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 100) {
+          ctx.strokeStyle = `rgba(0, 245, 255, ${(1 - distance / 100) * this.opacity * 0.5})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(this.x, this.y);
+          ctx.lineTo(particle.x, particle.y);
+          ctx.stroke();
+        }
+      });
+    }
+  }
+
+  // Initialize particles
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((particle, index) => {
+      particle.update();
+      particle.draw();
+
+      // Respawn dead particles
+      if (particle.life <= 0) {
+        particles[index] = new Particle();
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  animate();
+}
+
+/* =============================================
+    NAVBAR & SCROLL
    ============================================= */
 function initNavbar() {
   const navbar = document.getElementById('mainNavbar');
@@ -77,7 +171,6 @@ function animateValue(obj) {
   const step = (timestamp) => {
     if (!startTimestamp) startTimestamp = timestamp;
     const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-    // easing out
     const easeOutStr = 1 - Math.pow(1 - progress, 3);
     obj.innerHTML = Math.floor(easeOutStr * target) + suffix;
     if (progress < 1) {
@@ -101,7 +194,40 @@ function initNewsletterForm() {
 }
 
 /* =============================================
-   EVENTS MANAGER (Features: Filter, Search, Sort, Pagination)
+    EVENT FILTERING (Featured Cards)
+   ============================================= */
+function initEventFiltering() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const eventCards = document.querySelectorAll('.event-card-featured');
+
+  if (!filterBtns.length || !eventCards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selectedFilter = btn.getAttribute('data-filter');
+
+      // Update active button
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Filter cards
+      eventCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+
+        if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+          card.classList.remove('hidden');
+          card.classList.add('visible');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('visible');
+        }
+      });
+    });
+  });
+}
+
+/* =============================================
+    EVENTS MANAGER (Connected to Node.js / MySQL API)
    ============================================= */
 function initEventManager() {
   const container = document.getElementById('events-container');
@@ -113,18 +239,6 @@ function initEventManager() {
   
   if (!container) return;
 
-  // Extended dummy data for pagination testing
-  const dummyEvents = [
-    { id: "ev1", name: "Neon Pulse World Tour", venue: "Madison Square Garden, NY", dateStr: "May 17, 2026", dateObj: new Date('2026-05-17T20:00:00'), price: 89.00, imgPlaceholder: "🎸", category: "Concert", gradient: "linear-gradient(135deg, #2a0845, #6441a5)" },
-    { id: "ev2", name: "SoundWave Music Festival", venue: "LA Coliseum, California", dateStr: "Jun 5-7, 2026", dateObj: new Date('2026-06-05T12:00:00'), price: 149.00, imgPlaceholder: "🎪", category: "Festival", gradient: "linear-gradient(135deg, #0f2027, #2c5364)" },
-    { id: "ev3", name: "EDM Galaxy - Ultra Miami", venue: "Bayfront Park, Miami", dateStr: "Jun 20, 2026", dateObj: new Date('2026-06-20T22:00:00'), price: 75.00, imgPlaceholder: "🎛️", category: "EDM", gradient: "linear-gradient(135deg, #1f1c2c, #928dab)" },
-    { id: "ev4", name: "Jazz Nights: Miles Davis Tribute", venue: "Blue Note Chicago", dateStr: "Jun 12, 2026", dateObj: new Date('2026-06-12T19:30:00'), price: 55.00, imgPlaceholder: "🎷", category: "Jazz", gradient: "linear-gradient(135deg, #4b1248, #f0c27b)" },
-    { id: "ev5", name: "Beethoven's 9th Symphony", venue: "Carnegie Hall, NY", dateStr: "Jul 9, 2026", dateObj: new Date('2026-07-09T18:00:00'), price: 120.00, imgPlaceholder: "🎻", category: "Classical", gradient: "linear-gradient(135deg, #114357, #f29492)" },
-    { id: "ev6", name: "Rock Legends: Independence Jam", venue: "Red Rocks Amphitheatre, CO", dateStr: "Jul 4, 2026", dateObj: new Date('2026-07-04T21:00:00'), price: 95.00, imgPlaceholder: "🎤", category: "Concert", gradient: "linear-gradient(135deg, #430410, #100443)" },
-    { id: "ev7", name: "Indie Bloom Fest", venue: "Zilker Park, Austin TX", dateStr: "Jul 22-24, 2026", dateObj: new Date('2026-07-22T12:00:00'), price: 195.00, imgPlaceholder: "🌟", category: "Festival", gradient: "linear-gradient(135deg, #0d1a40, #1a400d)" },
-    { id: "ev8", name: "Jazz Under the Stars", venue: "Central Park, NY", dateStr: "Aug 15, 2026", dateObj: new Date('2026-08-15T20:00:00'), price: 45.00, imgPlaceholder: "🌙", category: "Jazz", gradient: "linear-gradient(135deg, #2d0a1a, #0a1a2d)" }
-  ];
-
   // State
   let state = {
     filter: 'all',          
@@ -134,16 +248,46 @@ function initEventManager() {
     itemsPerPage: 3         
   };
 
+  // Keep a global reference for the events we pull from MySQL
+  let fetchedEvents = [];
+
+  // 1. Fetch live data from your Express Backend
+  async function loadInitialData() {
+    try {
+      const response = await fetch('http://localhost:5000/api/events');
+      const data = await response.json();
+      
+      // Map MySQL columns to the layout's expected keys
+      fetchedEvents = data.map(ev => ({
+        id: ev.id,
+        name: ev.title, 
+        venue: ev.description || "Main Arena", 
+        dateStr: "May 2026", 
+        dateObj: new Date(), 
+        price: parseFloat(ev.price),
+        imgPlaceholder: "🎸", 
+        category: "Concert", 
+        gradient: "linear-gradient(135deg, #2a0845, #6441a5)"
+      }));
+
+      // Run initial filter and card render
+      update();
+    } catch (error) {
+      console.error("Database connection dropped:", error);
+      container.innerHTML = `<div class="col-12 text-center py-5 text-danger">Failed to connect to backend server.</div>`;
+    }
+  }
+
   function update() {
-    // 1. Filter by category
-    let filtered = dummyEvents.filter(ev => {
+    // 2. Filter by category using fetched MySQL data
+    let filtered = fetchedEvents.filter(ev => {
       if (state.filter !== 'all' && ev.category.toLowerCase() !== state.filter.toLowerCase()) {
         return false;
       }
       return true;
     });
 
-    // 2. Filter by search (name & venue)
+    // 3. Filter by search (name & venue)
     if (state.search.trim()) {
       const q = state.search.toLowerCase();
       filtered = filtered.filter(ev => 
@@ -152,7 +296,7 @@ function initEventManager() {
       );
     }
 
-    // 3. Sort
+    // 4. Sort
     filtered.sort((a, b) => {
       if (state.sort === 'date') return a.dateObj - b.dateObj;
       if (state.sort === 'price-asc') return a.price - b.price;
@@ -161,7 +305,7 @@ function initEventManager() {
       return 0;
     });
 
-    // 4. Paginate
+    // 5. Paginate
     const totalItems = filtered.length;
     const totalPages = Math.ceil(totalItems / state.itemsPerPage);
     if(state.currentPage > totalPages && totalPages > 0) state.currentPage = totalPages;
@@ -203,7 +347,7 @@ function initEventManager() {
             
             <div class="event-footer">
               <div class="event-price">$${ev.price.toFixed(2)} <span class="orig" style="font-size:0.75rem;">from</span></div>
-              <a href="booking.html" class="btn-get-tickets text-decoration-none text-center">Book Now</a>
+              <a href="booking.html?eventId=${ev.id}" class="btn-get-tickets text-decoration-none text-center">Book Now</a>
             </div>
           </div>
         </div>
@@ -226,14 +370,12 @@ function initEventManager() {
       html += `<button class="page-btn ${activeClass}" data-page="${i}" aria-label="Page ${i}">${i}</button>`;
     }
     
-    // Next arrow
     if(state.currentPage < totalPages) {
       html += `<button class="page-btn" data-page="${state.currentPage + 1}" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>`;
     }
     
     paginationWrap.innerHTML = html;
     
-    // Attach listeners to new pagination buttons
     const pageBtns = paginationWrap.querySelectorAll('.page-btn');
     pageBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -241,7 +383,6 @@ function initEventManager() {
         if(!isNaN(p)) {
           state.currentPage = p;
           update();
-          // scroll up slightly for better UX
           window.scrollTo({ top: document.querySelector('.events-toolbar').offsetTop - 20, behavior: 'smooth' });
         }
       });
@@ -277,6 +418,6 @@ function initEventManager() {
     });
   }
 
-  // Initial render
-  update();
+  // Fire network request on load
+  loadInitialData();
 }
