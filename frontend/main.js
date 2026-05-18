@@ -257,18 +257,40 @@ function initEventManager() {
       const response = await fetch('http://localhost:5000/api/events');
       const data = await response.json();
       
-      // Map MySQL columns to the layout's expected keys
-      fetchedEvents = data.map(ev => ({
-        id: ev.id,
-        name: ev.title, 
-        venue: ev.description || "Main Arena", 
-        dateStr: "May 2026", 
-        dateObj: new Date(), 
-        price: parseFloat(ev.price),
-        imgPlaceholder: "🎸", 
-        category: "Concert", 
-        gradient: "linear-gradient(135deg, #2a0845, #6441a5)"
-      }));
+      // ADDED: Map MySQL columns to layout expected keys dynamically based on description tags
+      fetchedEvents = data.map(ev => {
+        const desc = (ev.description || "").toLowerCase();
+        let assignedCategory = "Concert"; // Default fallback
+        let icon = "🎸";
+        let gradient = "linear-gradient(135deg, #2a0845, #6441a5)";
+
+        // Dynamic category matching matches your text values inserted via SQL
+        if (desc.includes("festival")) {
+          assignedCategory = "Festival";
+          icon = "🎪";
+          gradient = "linear-gradient(135deg, #0f2027, #2c5364)";
+        } else if (desc.includes("jazz")) {
+          assignedCategory = "Jazz";
+          icon = "🎷";
+          gradient = "linear-gradient(135deg, #4b1248, #f0c27b)";
+        } else if (desc.includes("edm")) {
+          assignedCategory = "EDM";
+          icon = "🎛️";
+          gradient = "linear-gradient(135deg, #1f1c2c, #928dab)";
+        }
+
+        return {
+          id: ev.id,
+          name: ev.title, 
+          venue: ev.description || "Main Arena", 
+          dateStr: "May 2026", 
+          dateObj: new Date(), 
+          price: parseFloat(ev.price),
+          imgPlaceholder: icon, 
+          category: assignedCategory, 
+          gradient: gradient
+        };
+      });
 
       // Run initial filter and card render
       update();

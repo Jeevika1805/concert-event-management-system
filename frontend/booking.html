@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Secure your tickets on ConcertIQ." />
-  <title>Checkout | ConcertIQ</title>
+  <meta name="description" content="Book your concert tickets with ConcertIQ" />
+  <title>Book Tickets - ConcertIQ</title>
 
   <!-- Bootstrap 5 CSS -->
   <link
@@ -20,159 +21,149 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
   />
 
-  <!-- Main Styles -->
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css" />
 
   <style>
-    .booking-page {
-      padding: 120px 0 80px;
-      background: var(--bg-primary);
-      min-height: 80vh;
-    }
-    .booking-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 20px;
-      padding: 30px;
-    }
-    .booking-header {
-      border-bottom: 1px solid var(--border-card);
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-    }
-    .event-thumb-lg {
-      width: 100%;
-      height: 200px;
-      border-radius: 12px;
-      object-fit: cover;
-      margin-bottom: 20px;
-    }
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .step.active {
-      color: var(--accent-purple);
-    }
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step.active .step-num {
-      background: var(--accent-purple);
-      color: #fff;
-      border-color: var(--accent-purple);
-    }
-    .step-divider {
-      flex: 1;
-      height: 1px;
-      background: var(--border-card);
-    }
-    
-    /* Quantity Control */
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 15px;
-      width: max-content;
-    }
-    .qty-control button {
-      background: rgba(139, 92, 246, 0.15);
-      border: none;
-      color: var(--accent-purple);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-weight: bold;
-      transition: var(--transition);
-    }
-    .qty-control button:hover {
-      background: var(--accent-purple);
-      color: #fff;
-    }
-    .qty-control span {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      min-width: 30px;
+    .booking-hero {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      padding: 60px 0;
       text-align: center;
     }
 
-    /* Summary */
-    .summary-box {
-      background: var(--gradient-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 30px;
-      position: sticky;
-      top: 100px;
+    .booking-form-wrapper {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 15px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
+
+    .form-group-custom {
+      margin-bottom: 25px;
     }
-    .summary-row.total {
-      border-top: 1px solid var(--border-card);
-      padding-top: 15px;
-      margin-top: 15px;
-      margin-bottom: 0;
-      color: var(--text-primary);
-      font-size: 1.2rem;
-      font-weight: 700;
+
+    .form-group-custom label {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      display: block;
     }
-    .summary-row.total .price {
-      color: var(--accent-purple);
-      font-family: var(--font-display);
-    }
-    
-    .payment-methods {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .payment-method {
-      flex: 1;
-      text-align: center;
-      padding: 12px;
+
+    .form-group-custom input,
+    .form-group-custom select,
+    .form-group-custom textarea {
+      width: 100%;
+      padding: 12px 16px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-card);
-      border-radius: 10px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group-custom input:focus,
+    .form-group-custom select:focus,
+    .form-group-custom textarea:focus {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent-purple);
+      outline: none;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    }
+
+    .form-group-custom input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-book-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gradient-accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
       cursor: pointer;
       transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-book-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+    }
+
+    .btn-book-submit:active {
+      transform: translateY(0);
+    }
+
+    .booking-summary {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
       color: var(--text-secondary);
     }
-    .payment-method.active,
-    .payment-method:hover {
-      border-color: var(--accent-purple);
-      color: var(--text-primary);
-      background: rgba(139, 92, 246, 0.1);
+
+    .summary-item.total {
+      border-top: 1px solid rgba(139, 92, 246, 0.3);
+      padding-top: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-purple);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: rgba(139, 92, 246, 0.8);
+    }
+
+    .qty-input {
+      width: 50px;
+      text-align: center;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-card);
+      color: #fff;
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .loading.show {
+      display: inline-block;
     }
   </style>
 </head>
@@ -180,28 +171,50 @@
 <body>
 
   <!-- =============================================
-       NAVBAR (shared)
+       NAVBAR
        ============================================= -->
   <nav id="mainNavbar" class="navbar-custom">
     <div class="container">
       <div class="d-flex align-items-center justify-content-between w-100 gap-3">
 
+        <!-- Brand -->
         <a class="navbar-brand-wrap" href="index.html">
           <div class="brand-icon">🎵</div>
           <span class="brand-name">ConcertIQ</span>
         </a>
 
-        <button class="navbar-toggler-custom d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <!-- Mobile toggle -->
+        <button
+          class="navbar-toggler-custom d-lg-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
           <i class="bi bi-list fs-5"></i>
         </button>
 
+        <!-- Nav links -->
         <div class="collapse navbar-collapse" id="navbarMenu">
           <ul class="navbar-nav mx-auto gap-1 py-3 py-lg-0">
-            <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link-custom" href="events.html">Events</a></li>
-            <li class="nav-item"><a class="nav-link-custom" href="index.html#categories">Categories</a></li>
-            <li class="nav-item"><a class="nav-link-custom" href="index.html#contact">Contact</a></li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom active" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html#categories">Categories</a>
+            </li>
           </ul>
+
+          <div class="d-flex align-items-center gap-3 pb-3 pb-lg-0">
+            <a href="events.html" class="btn-nav-cta nav-link-custom">
+              🎫 Back to Events
+            </a>
+          </div>
         </div>
 
       </div>
@@ -209,233 +222,299 @@
   </nav>
 
   <!-- =============================================
-       BOOKING PAGE CONTENT
+       BOOKING HERO
        ============================================= -->
-  <main class="booking-page">
+  <section class="booking-hero" style="margin-top: 60px;">
     <div class="container">
-      
-      <div class="stepper">
-        <div class="step active">
-          <div class="step-num">1</div>
-          <span>Tickets</span>
-        </div>
-        <div class="step-divider"></div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <span>Payment</span>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <!-- Left: Event Details & Ticket Selection -->
-        <div class="col-lg-7">
-          <div class="booking-card mb-4">
-            <h4 class="booking-header">Event Details</h4>
-            
-            <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&q=80" alt="Neon Pulse World Tour" class="event-thumb-lg">
-            
-            <h2 class="mb-2" style="font-family: var(--font-display); font-weight: 700;">Neon Pulse World Tour</h2>
-            <div class="d-flex flex-wrap gap-4 mb-3" style="color: var(--text-secondary); font-size: 0.95rem;">
-              <span class="d-flex align-items-center gap-2"><i class="bi bi-calendar-event text-accent"></i> Sunday, May 17, 2026 · 8:00 PM</span>
-              <span class="d-flex align-items-center gap-2"><i class="bi bi-geo-alt text-accent"></i> Madison Square Garden, NY</span>
-            </div>
-            <p class="text-muted" style="font-size: 0.9rem;">
-              Get ready for an electrifying night of live electronic and pop music. Neon Pulse is bringing their biggest production yet to NYC.
-            </p>
-          </div>
-
-          <div class="booking-card">
-            <h4 class="booking-header">Select Tickets</h4>
-            
-            <div class="d-flex justify-content-between align-items-center mb-4">
-              <div>
-                <h5 class="mb-1" style="font-weight: 600;">General Admission</h5>
-                <p class="mb-0 text-muted" style="font-size: 0.85rem;">Standard entry to the floor area.</p>
-              </div>
-              <div style="text-align: right;">
-                <div style="font-family: var(--font-display); font-weight: 700; color: var(--accent-purple); font-size: 1.1rem;">$89.00</div>
-              </div>
-            </div>
-
-            <div class="d-flex align-items-center justify-content-between">
-              <label style="font-weight: 600; color: var(--text-secondary);">Quantity</label>
-              <div class="qty-control">
-                <button type="button" id="btnMinus" aria-label="Decrease"><i class="bi bi-dash"></i></button>
-                <span id="ticketQty">1</span>
-                <button type="button" id="btnPlus" aria-label="Increase"><i class="bi bi-plus"></i></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Order Summary -->
-        <div class="col-lg-5">
-          <div class="summary-box">
-            <h4 class="booking-header">Order Summary</h4>
-            
-            <div class="summary-row">
-              <span>General Admission x <span id="summaryQty">1</span></span>
-              <span id="summarySubtotal">$89.00</span>
-            </div>
-            
-            <div class="summary-row">
-              <span>Service Fee (10%)</span>
-              <span id="summaryFee">$8.90</span>
-            </div>
-            
-            <div class="summary-row total">
-              <span>Total</span>
-              <span class="price" id="summaryTotal">$97.90</span>
-            </div>
-
-            <h5 class="mt-4 mb-3" style="font-size: 1rem;">Payment Method</h5>
-            <div class="payment-methods mb-4">
-              <div class="payment-method active">
-                <i class="bi bi-credit-card d-block mb-1 fs-5"></i>
-                Card
-              </div>
-              <div class="payment-method">
-                <i class="bi bi-paypal d-block mb-1 fs-5"></i>
-                PayPal
-              </div>
-              <div class="payment-method">
-                <i class="bi bi-apple d-block mb-1 fs-5"></i>
-                Apple Pay
-              </div>
-            </div>
-
-            <button class="btn-primary-custom w-100 justify-content-center" id="btnConfirmBooking">
-              <i class="bi bi-lock-fill"></i> Secure Checkout
-            </button>
-            <p class="text-center mt-3 text-muted" style="font-size: 0.75rem;">
-              By clicking "Secure Checkout", you agree to our Terms of Service and Privacy Policy. All sales are final.
-            </p>
-          </div>
-        </div>
-      </div>
-      
+      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 10px;">
+        <i class="bi bi-ticket-perforated"></i> Complete Your Booking
+      </h1>
+      <p style="font-size: 1.1rem; opacity: 0.9;">Secure your tickets now before they're gone!</p>
     </div>
-  </main>
+  </section>
 
   <!-- =============================================
-       FOOTER (shared)
+       BOOKING FORM SECTION
        ============================================= -->
-  <footer class="footer">
+  <section style="padding: 40px 0; background: var(--bg-primary); min-height: 60vh;">
     <div class="container">
-      <div class="row gy-5">
+      <div class="booking-form-wrapper">
 
-        <div class="col-lg-4 footer-brand">
-          <a class="navbar-brand-wrap mb-3 d-inline-flex" href="index.html">
-            <div class="brand-icon">🎵</div>
-            <span class="brand-name">ConcertIQ</span>
-          </a>
-          <p>
-            Your intelligent gateway to live music, concerts, and unforgettable events. Smart ticketing for the modern music lover.
-          </p>
-        </div>
+        <h2 style="margin-bottom: 30px; text-align: center;">
+          <i class="bi bi-pencil-square"></i> Enter Your Details
+        </h2>
 
-        <div class="col-6 col-lg-2">
-          <h4 class="footer-heading">Events</h4>
-          <ul class="footer-links">
-            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Browse All</a></li>
-          </ul>
-        </div>
-        
-        <div class="col-6 col-lg-2">
-          <h4 class="footer-heading">Support</h4>
-          <ul class="footer-links">
-            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Help Center</a></li>
-          </ul>
-        </div>
-        
-        <div class="col-6 col-lg-2">
-          <h4 class="footer-heading">Secure Payments</h4>
-          <div style="font-size: 1.5rem; display: flex; gap: 10px; color: var(--text-muted);">
-            <i class="bi bi-stripe"></i>
-            <i class="bi bi-paypal"></i>
-            <i class="bi bi-apple"></i>
+        <!-- Booking Form -->
+        <form id="ticketBookingForm">
+
+          <!-- Customer Name -->
+          <div class="form-group-custom">
+            <label for="customerName">
+              <i class="bi bi-person-fill me-1"></i>Full Name
+            </label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="John Doe"
+              required
+              autocomplete="name"
+            />
           </div>
-        </div>
+
+          <!-- Email -->
+          <div class="form-group-custom">
+            <label for="customerEmail">
+              <i class="bi bi-envelope-fill me-1"></i>Email Address
+            </label>
+            <input
+              type="email"
+              id="customerEmail"
+              placeholder="john@example.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group-custom">
+            <label for="customerPhone">
+              <i class="bi bi-telephone-fill me-1"></i>Phone Number
+            </label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="+1 (555) 123-4567"
+              required
+              autocomplete="tel"
+            />
+          </div>
+
+          <!-- Quantity -->
+          <div class="form-group-custom">
+            <label for="ticketQuantity">
+              <i class="bi bi-ticket-fill me-1"></i>Number of Tickets
+            </label>
+            <div class="quantity-selector">
+              <button type="button" class="qty-btn" id="qtyDecrement">−</button>
+              <input type="number" id="ticketQuantity" class="qty-input" value="1" min="1" max="10" />
+              <button type="button" class="qty-btn" id="qtyIncrement">+</button>
+            </div>
+          </div>
+
+          <!-- Seating Preference -->
+          <div class="form-group-custom">
+            <label for="seatPreference">
+              <i class="bi bi-chair-fill me-1"></i>Seating Preference
+            </label>
+            <select id="seatPreference" required>
+              <option value="">-- Select Preference --</option>
+              <option value="standard">Standard</option>
+              <option value="vip">VIP ($50 extra)</option>
+              <option value="premium">Premium ($100 extra)</option>
+            </select>
+          </div>
+
+          <!-- Special Requests -->
+          <div class="form-group-custom">
+            <label for="specialRequests">
+              <i class="bi bi-chat-dots me-1"></i>Special Requests (Optional)
+            </label>
+            <textarea
+              id="specialRequests"
+              placeholder="Any special requests or accessibility needs?"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Booking Summary -->
+          <div class="booking-summary">
+            <div class="summary-item">
+              <span>Ticket Price:</span>
+              <span id="ticketPrice">$89.00</span>
+            </div>
+            <div class="summary-item">
+              <span>Quantity:</span>
+              <span id="summaryQty">1</span>
+            </div>
+            <div class="summary-item">
+              <span>Seat Upgrade:</span>
+              <span id="seatUpgrade">$0.00</span>
+            </div>
+            <div class="summary-item total">
+              <span>Total Amount:</span>
+              <span id="totalAmount">$89.00</span>
+            </div>
+          </div>
+
+          <!-- T&C -->
+          <div class="form-group-custom" style="margin-bottom: 20px;">
+            <label style="display: flex; align-items: center; font-weight: 500; margin-bottom: 0;">
+              <input type="checkbox" id="termsAccepted" required style="width: auto; margin-right: 10px;" />
+              I agree to the Terms & Conditions and Cancellation Policy
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-book-submit">
+            <i class="bi bi-check-circle me-2"></i>
+            <span id="submitText">Confirm Booking</span>
+            <span id="loadingSpinner" class="loading">
+              <i class="bi bi-hourglass-split spinner-border spinner-border-sm ms-2"></i>
+            </span>
+          </button>
+
+        </form>
+
+        <!-- Hidden input for event ID -->
+        <input type="hidden" id="formEventId" />
 
       </div>
+    </div>
+  </section>
 
-      <div class="footer-bottom">
-        <p>&copy; 2026 ConcertIQ. All rights reserved.</p>
-      </div>
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer style="background: var(--bg-secondary); padding: 40px 0; border-top: 1px solid var(--border-card); text-align: center; color: var(--text-secondary);">
+    <div class="container">
+      <p>&copy; 2026 ConcertIQ. All rights reserved. | <a href="#" style="color: var(--accent-cyan);">Privacy Policy</a> | <a href="#" style="color: var(--accent-cyan);">Terms of Service</a></p>
     </div>
   </footer>
 
-  <!-- Bootstrap & Custom JS -->
+  <!-- Bootstrap JS -->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NSTB1OF4v1cxZfAJuT7w6fXzp5k"
     crossorigin="anonymous"
   ></script>
-  <script src="js/main.js"></script>
-  
-  <!-- Booking Logic -->
+
+  <!-- Main JS -->
+  <script src="main.js"></script>
+
+  <!-- Booking Script -->
   <script>
+    'use strict';
+
     document.addEventListener('DOMContentLoaded', () => {
-      const UNIT_PRICE = 89.00;
-      const FEE_RATE = 0.10;
-      
-      let qty = 1;
-      
-      const elQty = document.getElementById('ticketQty');
-      const elSumQty = document.getElementById('summaryQty');
-      const elSubtotal = document.getElementById('summarySubtotal');
-      const elFee = document.getElementById('summaryFee');
-      const elTotal = document.getElementById('summaryTotal');
-      
-      document.getElementById('btnMinus').addEventListener('click', () => {
-        if(qty > 1) {
-          qty--;
-          updateTotals();
-        }
-      });
-      
-      document.getElementById('btnPlus').addEventListener('click', () => {
-        if(qty < 10) {
-          qty++;
-          updateTotals();
-        }
-      });
-      
-      function updateTotals() {
-        elQty.textContent = qty;
-        elSumQty.textContent = qty;
-        
-        const sub = qty * UNIT_PRICE;
-        const fee = sub * FEE_RATE;
-        const total = sub + fee;
-        
-        elSubtotal.textContent = '$' + sub.toFixed(2);
-        elFee.textContent = '$' + fee.toFixed(2);
-        elTotal.textContent = '$' + total.toFixed(2);
+      const bookingForm = document.getElementById('ticketBookingForm');
+      const eventIdInput = document.getElementById('formEventId');
+      const quantityInput = document.getElementById('ticketQuantity');
+      const seatPreference = document.getElementById('seatPreference');
+      const qtyDecrement = document.getElementById('qtyDecrement');
+      const qtyIncrement = document.getElementById('qtyIncrement');
+
+      // Extract eventId from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const eventId = urlParams.get('eventId');
+
+      if (!eventId) {
+        alert("No event selected! Redirecting back to events page.");
+        window.location.href = 'events.html';
+        return;
       }
-      
-      // Payment Method selection
-      const payMethods = document.querySelectorAll('.payment-method');
-      payMethods.forEach(pm => {
-        pm.addEventListener('click', () => {
-          payMethods.forEach(p => p.classList.remove('active'));
-          pm.classList.add('active');
+
+      if (eventIdInput) {
+        eventIdInput.value = eventId;
+      }
+
+      // Quantity buttons
+      qtyDecrement.addEventListener('click', (e) => {
+        e.preventDefault();
+        const qty = parseInt(quantityInput.value);
+        if (qty > 1) quantityInput.value = qty - 1;
+        updateSummary();
+      });
+
+      qtyIncrement.addEventListener('click', (e) => {
+        e.preventDefault();
+        const qty = parseInt(quantityInput.value);
+        if (qty < 10) quantityInput.value = qty + 1;
+        updateSummary();
+      });
+
+      quantityInput.addEventListener('change', updateSummary);
+      seatPreference.addEventListener('change', updateSummary);
+
+      function updateSummary() {
+        const basePrice = 89;
+        const qty = parseInt(quantityInput.value) || 1;
+        const seat = seatPreference.value;
+
+        let seatCost = 0;
+        if (seat === 'vip') seatCost = 50;
+        if (seat === 'premium') seatCost = 100;
+
+        const total = (basePrice + seatCost) * qty;
+
+        document.getElementById('summaryQty').textContent = qty;
+        document.getElementById('seatUpgrade').textContent = `$${(seatCost * qty).toFixed(2)}`;
+        document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+      }
+
+      // Form submission
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const customerName = document.getElementById('customerName').value.trim();
+          const customerEmail = document.getElementById('customerEmail').value.trim();
+          const customerPhone = document.getElementById('customerPhone').value.trim();
+          const qty = parseInt(quantityInput.value);
+          const seatType = seatPreference.value;
+          const termsAccepted = document.getElementById('termsAccepted').checked;
+
+          if (!customerName || !customerEmail || !customerPhone || !seatType) {
+            alert("Please fill in all required fields.");
+            return;
+          }
+
+          if (!termsAccepted) {
+            alert("Please accept the terms and conditions.");
+            return;
+          }
+
+          // Show loading state
+          document.getElementById('submitText').style.display = 'none';
+          document.getElementById('loadingSpinner').classList.add('show');
+
+          try {
+            const response = await fetch('http://localhost:5000/api/bookings', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                event_id: parseInt(eventId, 10),
+                customer_name: customerName,
+                customer_email: customerEmail,
+                customer_phone: customerPhone,
+                quantity: qty,
+                seat_type: seatType
+              })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              alert(`✅ Success! Your booking is confirmed.\nBooking Reference: ${result.bookingId}`);
+              window.location.href = 'history.html';
+            } else {
+              alert(`❌ Booking Failed: ${result.error}`);
+            }
+          } catch (error) {
+            console.error("Booking error:", error);
+            alert("Could not connect to the backend server. Please try again.");
+          } finally {
+            document.getElementById('submitText').style.display = 'inline';
+            document.getElementById('loadingSpinner').classList.remove('show');
+          }
         });
-      });
-      
-      // Confirm Booking
-      document.getElementById('btnConfirmBooking').addEventListener('click', () => {
-        if (typeof showToast === 'function') {
-          showToast(`🎉 Validating payment... redirecting to confirmation!`, 'success');
-        } else {
-          alert("Booking confirmed!");
-        }
-        
-        // Simulating redirect
-        setTimeout(() => {
-          window.location.href = 'index.html';
-        }, 2500);
-      });
+      }
+
+      // Initialize summary
+      updateSummary();
     });
   </script>
+
 </body>
 </html>
